@@ -1,4 +1,12 @@
-﻿CREATE DATABASE ECommerceDB;
+﻿USE master;
+GO
+IF DB_ID(N'ECommerceDB') IS NOT NULL
+BEGIN
+    ALTER DATABASE ECommerceDB SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
+    DROP DATABASE ECommerceDB;
+END
+GO
+CREATE DATABASE ECommerceDB;
 GO
 USE ECommerceDB;
 GO
@@ -123,20 +131,51 @@ SELECT * FROM Customers;
 SELECT * FROM Orders;
 SELECT * FROM OrderItems;
 SELECT * FROM Payments;
+GO
 
-Update Products
-Set Price=1200 where id=2
+UPDATE Products
+SET Price = 1200
+WHERE Id = 2;
 
-Update Customers
-Set Phone='+994 55 555 55 55' where id=2
+UPDATE Customers
+SET Phone = N'+994 55 555 55 55'
+WHERE Id = 2;
 
-Update Products
-Set StockCount=StockCount+5 where id=2
+UPDATE Products
+SET StockCount = StockCount + 5
+WHERE Id = 2;
 
-Update Orders set Status='Legv edildi' where id=2
+UPDATE Orders
+SET Status = N'Legv edildi'
+WHERE Id = 2;
+GO
 
-Delete Products where id=2
+BEGIN TRY
+    DELETE FROM Products WHERE Id = 2;
+END TRY
+BEGIN CATCH
+    SELECT ERROR_NUMBER() AS ErrorNumber, ERROR_MESSAGE() AS ErrorMessage;
+END CATCH
+GO
 
-Alter table Products Add IsActive Bit not null default 1
+ALTER TABLE Products ADD IsActive BIT NOT NULL DEFAULT 1;
+GO
 
-Update Products set IsActive=0 where id=2;
+UPDATE Products
+SET IsActive = 0
+WHERE Id = 2;
+
+DELETE FROM Products WHERE Id = 17;
+GO
+
+SELECT * FROM Products;
+SELECT * FROM Customers WHERE Id = 2;
+SELECT * FROM Orders WHERE Id = 2;
+GO
+
+SELECT * FROM Products;
+
+SELECT Name, Price FROM Products;
+
+SELECT * FROM Products WHERE Price > 100;
+GO
